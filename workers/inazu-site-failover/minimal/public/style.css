@@ -121,7 +121,6 @@ body {
     67% { opacity: 1; }
     100% { opacity: 0; transform: translate(var(--lap-drift, 0px), -32px); }
 }
-@keyframes lap-still { from, to { opacity: 1; } }
 
 @media (max-width: 560px) {
     .signature { transform: scale(.75); }
@@ -131,10 +130,6 @@ body {
 @media (max-height: 440px) {
     .signature { margin-block: -60px; transform: scale(.6); }
     .orbit { margin-top: 24px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .rotations__pulse { animation-name: lap-still; }
 }
 
 /* From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
@@ -149,10 +144,8 @@ body {
 [data-theme="dark"] .rotations { color: #c1c3ca; }
 [data-theme="dark"] .rotations__pulse--own { color: #ff8097; }
 
-@media (prefers-reduced-motion: no-preference) {
-    :root, .brand, .brand__name, .rotations {
-        transition: color .35s, background-color .35s, border-color .35s;
-    }
+:root, .brand, .brand__name, .rotations {
+    transition: color .35s, background-color .35s, border-color .35s;
 }
 
 .theme-switch {
@@ -296,7 +289,4 @@ body {
 }
 @media (max-width: 560px) and (max-height: 490px) {
     body { padding-top: calc(76px + env(safe-area-inset-top)); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .theme-switch * { transition: none; }
 }
