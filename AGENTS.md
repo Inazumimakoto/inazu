@@ -26,13 +26,15 @@ node minimal/build.mjs
 ./node_modules/.bin/wrangler dev --config wrangler.minimal.jsonc --local --ip 127.0.0.1 --port 8788
 ```
 
-`http://127.0.0.1:8788/` で変更を確認できます。本番へ反映するときは、同じディレクトリで公開用の設定を指定してデプロイします。
+`http://127.0.0.1:8788/` で変更を確認できます。GitHub の `Inazumimakoto/inazu` の `main` に push すると、Cloudflare Workers Builds が自動で本番へデプロイします。公開結果は `inazu-site-failover` のビルド履歴で確認します。
+
+手動デプロイが必要な場合だけ、同じディレクトリで次を実行します。
 
 ```sh
 ./node_modules/.bin/wrangler deploy --config wrangler.minimal.jsonc --env-file ../../.env
 ```
 
-GitHub への push と本番デプロイは別の操作です。ビルドだけの確認とロールバックの方法は [Workers 版の手順書](workers/inazu-site-failover/minimal/README.md) にあります。
+ビルドだけの確認とロールバックの方法は [Workers 版の手順書](workers/inazu-site-failover/minimal/README.md) にあります。
 
 ## サイトの更新履歴
 

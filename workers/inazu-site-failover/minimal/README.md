@@ -33,6 +33,8 @@ node minimal/build.mjs
 
 ## 本番デプロイ
 
+GitHub の `Inazumimakoto/inazu` の `main` に push すると、Cloudflare Workers Builds が `workers/inazu-site-failover` で `node minimal/build.mjs` を実行し、`npx wrangler deploy --config wrangler.minimal.jsonc` で公開します。ほかのブランチのプレビューは無効です。公開を確認するには、Cloudflare で `inazu-site-failover` のビルド履歴を開き、対象コミットの結果を確認します。
+
 本番の `inazu.me` は `wrangler.minimal.jsonc` でデプロイします。既存の `inazu-site-failover` Worker と `inazu.me/*` ルートから静的アセットを直接配信します。互換日付は既存Workerの `2026-05-09` です。更新履歴を変更した場合も、再デプロイすると Console に反映されます。
 
 初回デプロイで SQLite を使う `RotationCounter` が作成されます。累計は `ROTATIONS.getByName("logo")` が指すオブジェクトに保存します。運用中の接続数とメッセージ数は Cloudflare ダッシュボードの Durable Objects で確認できます。[利用量と課金](https://developers.cloudflare.com/durable-objects/platform/pricing/)
@@ -43,7 +45,7 @@ node minimal/build.mjs
 # 検証のみ。アップロードしない。
 ./node_modules/.bin/wrangler deploy --config wrangler.minimal.jsonc --dry-run
 
-# 本番デプロイ。
+# 手動で本番へデプロイする場合のみ。
 ./node_modules/.bin/wrangler deploy --config wrangler.minimal.jsonc --env-file ../../.env
 ```
 
